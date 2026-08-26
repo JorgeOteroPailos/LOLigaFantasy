@@ -111,4 +111,16 @@ public class ExcepcionesControlador extends ResponseEntityExceptionHandler {
         return ErrorResponse.builder(ex, error).build();
     }
 
+    @ExceptionHandler(Exception.class)
+    public ErrorResponse handleGeneralException(Exception ex) {
+        System.err.println("=============== ERROR INTERNO NO CONTROLADO ===============");
+        ex.printStackTrace();
+        System.err.println("===========================================================");
+        ProblemDetail error = ProblemDetail.forStatus(HttpStatus.INTERNAL_SERVER_ERROR);
+        error.setDetail("Error interno en el servidor: " + ex.getMessage());
+        error.setTitle("Error interno");
+
+        return ErrorResponse.builder(ex, error).build();
+    }
+
 }
